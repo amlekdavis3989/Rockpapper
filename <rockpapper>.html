@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors - Beginner Version</title>
+</head>
+<body>
+    <h1>Rock Paper Scissors Game</h1>
+    
+    <button onclick="startGame()">Start Game</button>
+    
+    <div id="gameOutput"></div>
+
+    <script>
+        function startGame() {
+            // Clear previous output
+            document.getElementById("gameOutput").innerHTML = "";
+            
+            // Our main game function
+            function playGame() {
+                let playerScore = 0;
+                let computerScore = 0;
+                let round = 1;
+                
+                // Function to get computer choice
+                function getComputerChoice() {
+                    const choices = ["rock", "paper", "scissors"];
+                    const randomNumber = Math.floor(Math.random() * 3);
+                    return choices[randomNumber];
+                }
+                
+                // Function to play one round
+                function playRound(playerChoice, computerChoice) {
+                    // Check for tie first
+                    if (playerChoice === computerChoice) {
+                        return "tie";
+                    }
+                    
+                    // Check if player wins
+                    if (
+                        (playerChoice === "rock" && computerChoice === "scissors") ||
+                        (playerChoice === "paper" && computerChoice === "rock") ||
+                        (playerChoice === "scissors" && computerChoice === "paper")
+                    ) {
+                        return "player";
+                    }
+                    
+                    // If not tie and player didn't win, computer wins
+                    return "computer";
+                }
+                
+                // Function to add text to screen
+                function addText(text) {
+                    document.getElementById("gameOutput").innerHTML += text + "<br>";
+                }
+                
+                // Play 5 rounds (we'll call playRound 5 times)
+                addText("=== GAME START ===");
+                
+                // ROUND 1
+                addText("<br>Round 1:");
+                let playerChoice1 = prompt("Round 1 - Enter rock, paper, or scissors:").toLowerCase();
+                let computerChoice1 = getComputerChoice();
+                let result1 = playRound(playerChoice1, computerChoice1);
+                
+                if (result1 === "player") {
+                    playerScore++;
+                    addText("You win! " + playerChoice1 + " beats " + computerChoice1);
+                } else if (result1 === "computer") {
+                    computerScore++;
+                    addText("You lose! " + computerChoice1 + " beats " + playerChoice1);
+                } else {
+                    addText("It's a tie! Both chose " + playerChoice1);
+                }
+                addText("Score: You " + playerScore + " - Computer " + computerScore);
+                
+                // ROUND 2
+                addText("<br>Round 2:");
+                let playerChoice2 = prompt("Round 2 - Enter rock, paper, or scissors:").toLowerCase();
+                let computerChoice2 = getComputerChoice();
+                let result2 = playRound(playerChoice2, computerChoice2);
+                
+                if (result2 === "player") {
+                    playerScore++;
+                    addText("You win! " + playerChoice2 + " beats " + computerChoice2);
+                } else if (result2 === "computer") {
+                    computerScore++;
+                    addText("You lose! " + computerChoice2 + " beats " + playerChoice2);
+                } else {
+                    addText("It's a tie! Both chose " + playerChoice2);
+                }
+                addText("Score: You " + playerScore + " - Computer " + computerScore);
+                
+                // ROUND 3
+                addText("<br>Round 3:");
+                let playerChoice3 = prompt("Round 3 - Enter rock, paper, or scissors:").toLowerCase();
+                let computerChoice3 = getComputerChoice();
+                let result3 = playRound(playerChoice3, computerChoice3);
+                
+                if (result3 === "player") {
+                    playerScore++;
+                    addText("You win! " + playerChoice3 + " beats " + computerChoice3);
+                } else if (result3 === "computer") {
+                    computerScore++;
+                    addText("You lose! " + computerChoice3 + " beats " + playerChoice3);
+                } else {
+                    addText("It's a tie! Both chose " + playerChoice3);
+                }
+                addText("Score: You " + playerScore + " - Computer " + computerScore);
+                
+                // ROUND 4
+                addText("<br>Round 4:");
+                let playerChoice4 = prompt("Round 4 - Enter rock, paper, or scissors:").toLowerCase();
+                let computerChoice4 = getComputerChoice();
+                let result4 = playRound(playerChoice4, computerChoice4);
+                
+                if (result4 === "player") {
+                    playerScore++;
+                    addText("You win! " + playerChoice4 + " beats " + computerChoice4);
+                } else if (result4 === "computer") {
+                    computerScore++;
+                    addText("You lose! " + computerChoice4 + " beats " + playerChoice4);
+                } else {
+                    addText("It's a tie! Both chose " + playerChoice4);
+                }
+                addText("Score: You " + playerScore + " - Computer " + computerScore);
+                
+                // ROUND 5
+                addText("<br>Round 5:");
+                let playerChoice5 = prompt("Round 5 - Enter rock, paper, or scissors:").toLowerCase();
+                let computerChoice5 = getComputerChoice();
+                let result5 = playRound(playerChoice5, computerChoice5);
+                
+                if (result5 === "player") {
+                    playerScore++;
+                    addText("You win! " + playerChoice5 + " beats " + computerChoice5);
+                } else if (result5 === "computer") {
+                    computerScore++;
+                    addText("You lose! " + computerChoice5 + " beats " + playerChoice5);
+                } else {
+                    addText("It's a tie! Both chose " + playerChoice5);
+                }
+                addText("Score: You " + playerScore + " - Computer " + computerScore);
+                
+                // Show final results
+                addText("<br>=== FINAL RESULT ===");
+                addText("Final Score: You " + playerScore + " - Computer " + computerScore);
+                
+                if (playerScore > computerScore) {
+                    addText("<h3>🎉 YOU WIN THE GAME! 🎉</h3>");
+                } else if (computerScore > playerScore) {
+                    addText("<h3>💻 Computer wins. Try again!</h3>");
+                } else {
+                    addText("<h3>🤝 It's a tie game!</h3>");
+                }
+                
+                // Add play again button
+                addText('<br><button onclick="startGame()">Play Again</button>');
+            }
+            
+            // Start the game
+            playGame();
+        }
+    </script>
+</body>
+</html>
